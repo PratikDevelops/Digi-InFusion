@@ -1,7 +1,7 @@
-
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { GoogleTagManager } from '@next/third-parties/google';
 import { site } from '@/config/site';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
@@ -75,6 +75,11 @@ export const metadata: Metadata = {
     icon: '/favicon.ico',
     apple: '/favicon.ico',
   },
+
+  // Google Search Console verification (meta tag method)
+  verification: {
+    google: 'diXTqqf7d9UAPiNuaWPkjxTVWFej0bKLlJzMKfPRHV4',
+  },
 };
 
 const organizationSchema = {
@@ -103,6 +108,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <GoogleTagManager gtmId="GTM-W6H3R5PW" />
       <body>
         {children}
 
