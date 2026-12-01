@@ -272,7 +272,7 @@
     display: block;
   }
 
-  .line-reveal > span {
+  .line-reveal>span {
     display: block;
     transform: translateY(100%);
     will-change: transform;
@@ -583,7 +583,7 @@
   /* ACCESSIBILITY */
 
   @media (prefers-reduced-motion: reduce) {
-    .line-reveal > span {
+    .line-reveal>span {
       transform: none !important;
     }
 

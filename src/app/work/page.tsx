@@ -1,12 +1,20 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { keywords } from '@/config/keywords';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WorkContent from './components/WorkContent';
 
+const workKeyword = keywords.work || {
+  primary: 'web design portfolio',
+  secondaries: ['digital agency case studies', 'website projects'],
+  title: 'Web Design Portfolio | Digi InFusion',
+  description: 'Explore Digi InFusion web design portfolio of selected case studies and website projects.',
+}
+
 export const metadata: Metadata = {
-    title: 'Work & Portfolio | Digi InFusion',
-    description: 'Explore Digi InFusion work and selected projects across strategy, design, digital experiences, and growth-focused delivery.',
+    ...workKeyword,
+    description: workKeyword.description,
 };
 
 export default function WorkPage() {

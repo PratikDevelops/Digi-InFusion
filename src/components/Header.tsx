@@ -6,6 +6,9 @@ import { usePathname } from 'next/navigation';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
 
+const WHATSAPP_URL =
+  'https://wa.me/918928166954?text=Hi%20Digi%20InFusion%2C%20I%27d%20like%20to%20book%20a%20call.';
+
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
@@ -75,10 +78,15 @@ export default function Header() {
             <Link href="/contact" className="btn-ghost text-sm">
               Get in touch
             </Link>
-            <Link href="/contact" className="btn-primary text-sm">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary text-sm"
+            >
               Book a call
               <Icon name="ArrowRightIcon" size={14} />
-            </Link>
+            </a>
           </div>
 
           <button
@@ -127,9 +135,14 @@ export default function Header() {
           </nav>
 
           <div className="flex flex-col gap-3 mt-8">
-            <Link href="/contact" className="btn-primary w-full justify-center text-base py-4">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary w-full justify-center text-base py-4"
+            >
               Book a Free Consultation
-            </Link>
+            </a>
             <Link href="/contact" className="btn-ghost w-full justify-center text-base py-4">
               Get in touch
             </Link>

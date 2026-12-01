@@ -1,18 +1,23 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { keywords } from '@/config/keywords';
 import { site } from '@/config/site';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactContent from './components/ContactContent';
 
-export const metadata: Metadata = {
+const contactKeyword = keywords.contact || {
+  primary: 'contact digital agency',
+  secondaries: ['free consultation', 'book a strategy call'],
   title: 'Contact Digi InFusion',
-  description:
-    'Get in touch with Digi InFusion. We respond to every inquiry within one business day.',
+  description: 'Get in touch with Digi InFusion digital agency. We respond to every inquiry within one business day.',
+}
+
+export const metadata: Metadata = {
+  ...contactKeyword,
   openGraph: {
-    title: 'Contact Digi InFusion',
-    description:
-      'Get in touch with Digi InFusion. We respond to every inquiry within one business day.',
+    title: contactKeyword.title,
+    description: contactKeyword.description,
     images: [
       {
         url: `${site.url}/assets/images/app_logo.png`,
@@ -23,9 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact Digi InFusion',
-    description:
-      'Get in touch with Digi InFusion. We respond to every inquiry within one business day.',
+    title: contactKeyword.title,
+    description: contactKeyword.description,
     images: [
       {
         url: `${site.url}/assets/images/app_logo.png`,

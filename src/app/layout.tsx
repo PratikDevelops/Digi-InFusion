@@ -1,3 +1,4 @@
+
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans, JetBrains_Mono } from 'next/font/google';
@@ -19,8 +20,6 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const defaultTitle = 'Digi InFusion | Digital Agency for Web, Marketing & Video';
-
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -29,56 +28,82 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: defaultTitle,
+
+  title: {
+    default: 'Digi InFusion | Digital Solutions',
+    template: '%s | Digi InFusion',
+  },
+
   description: site.description,
+
   applicationName: 'Digi InFusion',
   authors: [{ name: 'Digi InFusion' }],
   creator: 'Digi InFusion',
   publisher: 'Digi InFusion',
+
   alternates: {
     canonical: '/',
   },
+
   openGraph: {
     type: 'website',
-    siteName: site.name,
-    locale: 'en',
-    url: site.url,
-    title: defaultTitle,
+    siteName: 'Digi InFusion',
+    title: 'Digi InFusion',
     description: site.description,
+    url: site.url,
+    locale: 'en_IN',
     images: [
       {
-        url: `${site.url}/assets/images/app_logo.png`,
+        url: '/assets/images/app_logo.png',
         width: 1200,
         height: 630,
         alt: 'Digi InFusion logo',
       },
     ],
   },
+
   twitter: {
     card: 'summary_large_image',
-    title: defaultTitle,
+    title: 'Digi InFusion',
     description: site.description,
-    images: [
-      {
-        url: `${site.url}/assets/images/app_logo.png`,
-        width: 1200,
-        height: 630,
-      },
-    ],
+    images: ['/assets/images/app_logo.png'],
   },
+
   robots: {
     index: true,
     follow: true,
     googleBot: {
+      index: true,
+      follow: true,
       'max-image-preview': 'large',
       'max-snippet': -1,
       'max-video-preview': -1,
     },
   },
+
   icons: {
-    icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+    icon: '/favicon.ico',
     apple: '/favicon.ico',
   },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Digi InFusion',
+  url: site.url,
+  logo: `${site.url}/assets/images/app_logo.png`,
+  email: 'digiinfusion.contact@gmail.com',
+  telephone: '+918928166954',
+  sameAs: [],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Digi InFusion',
+  url: site.url,
+  description: site.description,
 };
 
 export default function RootLayout({
@@ -90,6 +115,21 @@ export default function RootLayout({
     <html lang="en" className={`${dmSans.variable} ${jetbrainsMono.variable}`}>
       <body className={dmSans.className}>
         {children}
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, '\\u003c'),
+          }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema).replace(/</g, '\\u003c'),
+          }}
+        />
+
         <SpeedInsights />
       </body>
     </html>

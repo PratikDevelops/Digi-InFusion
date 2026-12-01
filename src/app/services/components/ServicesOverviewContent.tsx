@@ -27,6 +27,7 @@ const categoryConfig = {
 const iconMap: Record<string, any> = {
   CodeBracketIcon: 'CodeBracketIcon',
   DevicePhoneMobileIcon: 'DevicePhoneMobileIcon',
+  PaintBrushIcon: 'PaintBrushIcon',
   MagnifyingGlassIcon: 'MagnifyingGlassIcon',
   ChatBubbleLeftRightIcon: 'ChatBubbleLeftRightIcon',
   CursorArrowRaysIcon: 'CursorArrowRaysIcon',

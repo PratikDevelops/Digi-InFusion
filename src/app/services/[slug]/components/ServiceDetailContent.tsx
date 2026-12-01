@@ -11,6 +11,7 @@ import Image from 'next/image';
 const iconMap: Record<string, string> = {
   CodeBracketIcon: 'CodeBracketIcon',
   DevicePhoneMobileIcon: 'DevicePhoneMobileIcon',
+  PaintBrushIcon: 'PaintBrushIcon',
   MagnifyingGlassIcon: 'MagnifyingGlassIcon',
   ChatBubbleLeftRightIcon: 'ChatBubbleLeftRightIcon',
   CursorArrowRaysIcon: 'CursorArrowRaysIcon',

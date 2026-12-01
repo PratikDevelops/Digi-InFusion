@@ -60,7 +60,7 @@ export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-16 overflow-hidden bg-paper">
       {/* Decorative orb */}
-      <div
+      {/* <div
         className="orb-decoration animate-orb-pulse"
         style={{
           width: '500px',
@@ -80,7 +80,7 @@ export default function HeroSection() {
           opacity: 0.1,
           animationDelay: '3s',
         }}
-      />
+      /> */}
 
       <div className="max-w-page mx-auto w-full relative z-10">
         {/* Label */}

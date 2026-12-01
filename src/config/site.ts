@@ -1,6 +1,6 @@
 export const site = {
   name: 'Digi InFusion',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:4028',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.digiinfusion.com',
   description:
     'Digi InFusion helps ambitious brands grow through strategy, design, and digital experiences.',
   email: 'digiinfusion.contact@gmail.com',

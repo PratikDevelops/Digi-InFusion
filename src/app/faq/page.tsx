@@ -1,18 +1,23 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { keywords } from '@/config/keywords';
 import { site } from '@/config/site';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FAQContent from './components/FAQContent';
 
-export const metadata: Metadata = {
+const faqKeyword = keywords.faq || {
+  primary: 'digital agency FAQ',
+  secondaries: ['web design questions', 'how a digital agency works'],
   title: 'FAQ | Digi InFusion',
-  description:
-    'Find answers about Digi InFusion services, process, timelines, and working together.',
+  description: 'Find answers about Digi InFusion services, process, and working together.',
+}
+
+export const metadata: Metadata = {
+  ...faqKeyword,
   openGraph: {
-    title: 'FAQ | Digi InFusion',
-    description:
-      'Find answers about Digi InFusion services, process, timelines, and working together.',
+    title: faqKeyword.title,
+    description: faqKeyword.description,
     images: [
       {
         url: `${site.url}/assets/images/app_logo.png`,
@@ -23,9 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FAQ | Digi InFusion',
-    description:
-      'Find answers about Digi InFusion services, process, timelines, and working together.',
+    title: faqKeyword.title,
+    description: faqKeyword.description,
     images: [
       {
         url: `${site.url}/assets/images/app_logo.png`,
