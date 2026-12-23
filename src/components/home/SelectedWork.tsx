@@ -4,7 +4,7 @@ import { getFeaturedProjects } from '@/data/projects';
 import Link from 'next/link';
 
 const SelectedWork = () => {
-  const featuredProjects = getFeaturedProjects(3);
+  const featuredProjects = getFeaturedProjects(4);
 
   return (
     <section className="py-16 md:py-20 lg:py-[100px] xl:py-[120px]">

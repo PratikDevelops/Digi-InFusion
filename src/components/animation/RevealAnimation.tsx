@@ -1,15 +1,20 @@
+
 'use client';
+
 import { cn } from '@/utils/cn';
 import Springer from '@/utils/springer';
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import React, { ReactElement, Ref, cloneElement, useRef } from 'react';
+import React, {
+  ReactElement,
+  Ref,
+  cloneElement,
+  useRef,
+} from 'react';
 
 // Register GSAP plugins
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface RevealAnimationProps {
   children: ReactElement<{
@@ -46,108 +51,143 @@ const RevealAnimation = ({
 }: RevealAnimationProps) => {
   const elementRef = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
-    const element = elementRef.current;
-    if (!element) {
-      return;
-    }
+  useGSAP(
+    () => {
+      const element = elementRef.current;
 
-    // Get spring easing if useSpring is true
-    const spring = useSpring ? Springer.default(0.2, 0.8) : null;
+      if (!element) return;
 
-    // Force initial state
-    element.style.opacity = '1';
-    element.style.filter = 'blur(0)';
+      // Respect reduced-motion accessibility preferences
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
 
-    // Set animation properties based on animation type
-    let animationProps: gsap.TweenVars;
-
-    if (animationType === 'to') {
-      // gsap.to() - animate TO the specified values
-      animationProps = {
-        opacity: 1,
-        filter: 'blur(0)',
-        duration: duration,
-        delay: delay,
-        ease: useSpring && spring ? spring : 'power2.out',
-      };
-
-      // Add rotation if specified
-      if (rotation !== 0) {
-        animationProps.rotation = rotation;
+      if (prefersReducedMotion) {
+        gsap.set(element, {
+          clearProps: 'all',
+        });
+        return;
       }
-    } else {
-      // gsap.from() - animate FROM the specified values to normal
-      animationProps = {
-        opacity: 0,
-        filter: 'blur(16px)',
-        duration: duration,
-        delay: delay,
-        ease: useSpring && spring ? spring : 'power2.out',
-      };
 
-      // Add rotation if specified
-      if (rotation !== 0) {
-        animationProps.rotation = rotation;
+      // Calculate animation direction
+      let x = 0;
+      let y = 0;
+
+      switch (direction) {
+        case 'left':
+          x = -offset;
+          break;
+
+        case 'right':
+          x = offset;
+          break;
+
+        case 'down':
+          y = offset;
+          break;
+
+        case 'up':
+        default:
+          y = -offset;
+          break;
       }
-    }
 
-    // Add ScrollTrigger if not instant
-    if (!instant) {
-      animationProps.scrollTrigger = {
-        trigger: element,
-        start: start,
-        end: end,
-        scrub: false,
+      // Get easing
+      const spring = useSpring
+        ? Springer.default(0.2, 0.8)
+        : 'power2.out';
+
+      // Define initial animation state
+      const fromVars: gsap.TweenVars =
+        animationType === 'from'
+          ? {
+            opacity: 0,
+            filter: 'blur(16px)',
+            x,
+            y,
+            rotation,
+          }
+          : {
+            opacity: 1,
+            filter: 'blur(0px)',
+            x,
+            y,
+            rotation: 0,
+          };
+
+      // Define final animation state
+      const toVars: gsap.TweenVars =
+        animationType === 'from'
+          ? {
+            opacity: 1,
+            filter: 'blur(0px)',
+            x: 0,
+            y: 0,
+            rotation: 0,
+          }
+          : {
+            opacity: 1,
+            filter: 'blur(0px)',
+            x: 0,
+            y: 0,
+            rotation,
+          };
+
+      // Animation configuration
+      const animationConfig: gsap.TweenVars = {
+        duration,
+        delay,
+        ease: spring,
+        overwrite: 'auto',
       };
-    }
 
-    // Set animation direction based on direction prop
-    switch (direction) {
-      case 'left':
-        animationProps.x = animationType === 'from' ? -offset : 0;
-        if (animationType === 'to') {
-          gsap.set(element, { x: -offset });
-        }
-        break;
-      case 'right':
-        animationProps.x = animationType === 'from' ? offset : 0;
-        if (animationType === 'to') {
-          gsap.set(element, { x: offset });
-        }
-        break;
-      case 'down':
-        animationProps.y = animationType === 'from' ? offset : 0;
-        if (animationType === 'to') {
-          gsap.set(element, { y: offset });
-        }
-        break;
-      case 'up':
-      default:
-        animationProps.y = animationType === 'from' ? -offset : 0;
-        if (animationType === 'to') {
-          gsap.set(element, { y: -offset });
-        }
-        break;
-    }
+      // Add ScrollTrigger when animation is not instant
+      if (!instant) {
+        animationConfig.scrollTrigger = {
+          trigger: element,
+          start,
+          end,
+          toggleActions: 'play none none none',
+          once: true,
+          invalidateOnRefresh: true,
+        };
+      }
 
-    // Use appropriate GSAP method based on animation type
-    if (animationType === 'to') {
-      gsap.to(element, animationProps);
-    } else {
-      gsap.from(element, animationProps);
+      // Create animation
+      gsap.fromTo(
+        element,
+        fromVars,
+        {
+          ...toVars,
+          ...animationConfig,
+        }
+      );
+    },
+    {
+      scope: elementRef,
+      dependencies: [
+        duration,
+        delay,
+        offset,
+        instant,
+        start,
+        end,
+        direction,
+        useSpring,
+        rotation,
+        animationType,
+      ],
+      revertOnUpdate: true,
     }
-  }, [duration, delay, offset, instant, start, end, direction, useSpring, rotation, animationType]);
+  );
 
-  // Early return if children is not valid (after all hooks)
   if (!children || !React.isValidElement(children)) {
     return null;
   }
 
-  // Clone the child element and add the ref, className, and data-ns-animate attribute
   return cloneElement(children, {
     ref: elementRef,
-    className: cn(children?.props?.className, className),
+    className: cn(children.props.className, className),
     'data-ns-animate': true,
   });
 };

@@ -5,7 +5,7 @@ export const footerLinks: FooterData[] = [
     title: 'Services',
     links: [
       { label: 'Website Design and Development', href: '/services/website-design-development' },
-      { label: 'Mobile and Application Development', href: '/services/mobile-app-development' },
+      { label: 'Mobile Application Development', href: '/services/mobile-app-development' },
       { label: 'UI/UX Design', href: '/services/ui-ux-design' },
       { label: 'Graphic Design and Branding', href: '/services/graphic-design-branding' },
     ],

@@ -13,7 +13,7 @@ const AboutCTA = () => {
               <Image src={gradientImage} alt="" className="h-full w-full object-cover" />
             </div>
             <div className="relative z-10 max-w-[720px]">
-              <span className="badge badge-blur mb-5 text-primary-50">Start your project</span>
+              <span className="badge badge-blur mb-5 text-primary">Start your project</span>
               <h2 className="mb-4 text-accent">Build a stronger connected digital presence.</h2>
               <p className="mb-7 max-w-[620px] text-primary-50">
                 Discuss your business requirements with Digi InFusion and define a practical next step.

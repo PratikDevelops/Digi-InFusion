@@ -9,18 +9,25 @@ import FooterDivider from './FooterDivider';
 
 const Footer = ({ className }: { className?: string }) => {
   return (
-    <footer className={cn('bg-secondary relative z-0 overflow-hidden', className)}>
-      <RevealAnimation delay={0.3} offset={50} direction="up">
-        <figure className="pointer-events-none absolute -top-[1320px] left-1/2 -z-1 size-[1635px] -translate-x-1/2 select-none">
-          <Image
-            src={gradientImg}
-            alt="footer-four-gradient"
-            className="size-full object-cover"
-          />
-        </figure>
-      </RevealAnimation>
+    <footer
+      className={cn(
+        'bg-secondary relative z-0 isolate overflow-hidden',
+        className
+      )}
+    >
+      {/* Footer Background Gradient */}
+      <figure className="pointer-events-none absolute -top-[1320px] left-1/2 z-0 size-[1635px] -translate-x-1/2 select-none">
+        <Image
+          src={gradientImg}
+          alt=""
+          aria-hidden="true"
+          className="size-full object-cover"
+          priority={false}
+        />
+      </figure>
 
-      <div className="main-container px-5">
+      {/* Footer Content */}
+      <div className="main-container relative z-10 px-5">
         <div className="grid grid-cols-12 justify-between gap-x-0 gap-y-16 pt-16 pb-12 xl:pt-[90px]">
 
           {/* Footer Brand */}
@@ -30,7 +37,10 @@ const Footer = ({ className }: { className?: string }) => {
 
                 {/* Digi InFusion Logo */}
                 <Link href="/" className="inline-flex items-center">
-                  <span className="sr-only">Digi InFusion homepage</span>
+                  <span className="sr-only">
+                    Digi InFusion homepage
+                  </span>
+
                   <span className="inline-flex items-center rounded-lg bg-white px-3 py-2">
                     <Image
                       src="/images/digi-infusion-logo.png"
@@ -44,9 +54,11 @@ const Footer = ({ className }: { className?: string }) => {
                 </Link>
 
                 <p className="text-primary-50 text-tagline-1 mt-4 mb-7 font-normal">
-                  A creative technology and digital growth agency helping businesses establish, improve and grow their digital presence.
+                  A creative technology and digital growth agency helping
+                  businesses establish, improve and grow their digital presence.
                 </p>
 
+                {/* Contact Details */}
                 <div className="mt-6 flex flex-col gap-2">
                   <a
                     className="footer-link"
@@ -105,7 +117,11 @@ const Footer = ({ className }: { className?: string }) => {
         <div className="relative pt-[26px] pb-[42px] text-center">
           <FooterDivider className="bg-accent/10" />
 
-          <RevealAnimation delay={0.7} offset={10} start="top 105%">
+          <RevealAnimation
+            delay={0.7}
+            offset={10}
+            start="top 105%"
+          >
             <p className="text-tagline-1 text-primary-50 font-normal">
               Copyright © 2026 digiinfusion.com | Digi InFusion
             </p>

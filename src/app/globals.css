@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 @import '../styles/variables.css';
 @import '../styles/icon-font.css';
@@ -10,4 +9,3 @@
 @import '../styles/header.css';
 @import '../styles/number-animation.css';
 @import '../styles/lenis.css';
-

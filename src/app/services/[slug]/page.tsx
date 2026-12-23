@@ -251,7 +251,7 @@ export default async function ServicePage({ params }: Props) {
           <RevealAnimation>
             <div className="relative overflow-hidden rounded-[20px] bg-secondary px-6 py-12 md:px-10 lg:px-16 lg:py-[70px]">
               <div className="pointer-events-none absolute -bottom-52 left-7 -z-0 h-[600px] w-[600px] -translate-x-1/2 rotate-[120deg] opacity-50">
-                <Image src={gradientImage} alt="" className="h-full w-full object-cover" />
+                <Image src={gradientImage} alt="" className="h-full w-full object-contain" />
               </div>
               <div className="relative z-10 max-w-[720px]">
                 <span className="badge badge-blur mb-5 text-primary-50">Start a project</span>

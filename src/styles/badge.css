@@ -6,11 +6,11 @@ Site Badges Styles
 }
 
 @utility badge-green {
-  @apply bg-ns-green-light  
+  @apply bg-ns-green-light
 }
 
 @utility badge-green-v2 {
-  @apply bg-ns-green-light  
+  @apply bg-ns-green-light
 }
 
 @utility badge-ns-green-light {
@@ -18,28 +18,29 @@ Site Badges Styles
 }
 
 @utility badge-yellow {
-  @apply bg-ns-yellow-light  
+  @apply bg-ns-yellow-light
 }
 
 @utility badge-yellow-v2 {
-  @apply bg-ns-yellow-light  
+  @apply bg-ns-yellow-light
 }
 
 @utility badge-cyan {
-  @apply bg-ns-cyan-light  
+  @apply bg-ns-cyan-light
 }
 
 @utility badge-cyan-v2 {
-  @apply bg-ns-cyan-light  
+  @apply bg-ns-cyan-light
 }
 
 @utility badge-gray {
-  @apply bg-primary  
+  @apply bg-primary
 }
 
 @utility badge-gray-light {
   @apply bg-background-3 text-muted-foreground;
 }
+
 @utility badge-gray-light-v2 {
   @apply bg-background-12 font-medium text-secondary;
 }
@@ -55,16 +56,17 @@ Site Badges Styles
 @utility badge-white {
   @apply bg-white text-muted-foreground;
 }
+
 @utility badge-white-v2 {
   @apply bg-white text-muted-foreground font-semibold;
 }
 
 @utility badge-primary {
-  @apply bg-background-4 text-primary-500  
+  @apply bg-background-4 text-primary-500
 }
 
 @utility badge-primary-light {
-  @apply bg-primary-100  
+  @apply bg-primary-100
 }
 
 @utility badge-blur {
@@ -72,22 +74,17 @@ Site Badges Styles
 }
 
 @utility badge-blur-v2 {
-  @apply bg-primary text-primary-50  
+  @apply bg-primary text-primary-50
 }
 
 @utility badge-blur-light {
-  @apply bg-background-7 text-accent 
+  @apply bg-background-7 text-accent
 }
 
 @utility badge-secondary-light {
-  @apply bg-primary text-primary-50  
+  @apply bg-primary text-primary-50
 }
 
 @utility badge-secondary {
   @apply bg-primary text-accent font-medium;
 }
-
-
-
-
-

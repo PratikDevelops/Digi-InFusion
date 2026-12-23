@@ -20,7 +20,7 @@ const Page = () => {
       <IntegrationCloud />
       <Services />
       <SelectedWork />
-      <VidgetSection />
+      {/* <VidgetSection /> */}
       <Integration />
       <Pricing />
       <Faq />

@@ -182,6 +182,67 @@ export const projects: Project[] = [
   },
 
   // --------------------------------------------------
+  // elmento
+  // --------------------------------------------------
+
+  {
+    slug: 'elmento',
+    title: 'Elmento',
+    industry: 'Men’s Fashion and Apparel E-commerce',
+    summary:
+      'An e-commerce website for a clothing store offering formal shirts, trousers and casual T-shirts, designed to showcase its collections and make online shopping simple.',
+    servicesDelivered: ['website-design-development'],
+    cover: {
+      src: '/images/projects/elmento/cover.webp',
+      alt: 'Elmento clothing store website homepage',
+    },
+    featured: true,
+    client: 'Elmento',
+    requirement:
+      'Create a modern online store for a clothing brand where customers can browse formal shirts, trousers and casual T-shirts, select their preferred sizes and shop with ease.',
+    problem:
+      'Clothing shoppers need to compare styles, colours and sizes before purchasing. The brand needed a clean digital storefront that organised formal and casual wear and made products easy to explore.',
+    solution:
+      'Developed a Shopify-based storefront with dedicated collections for formal shirts, trousers and casual T-shirts, product pages with size and colour selection, and a responsive shopping experience across devices.',
+    ourRole:
+      'Digi InFusion handled the Shopify website design and development, storefront customisation, collection organisation, product presentation and responsive implementation.',
+    highlights: [
+      'Shopify e-commerce website development',
+      'Clean, fashion-focused storefront design',
+      'Dedicated collections for Formal Shirts, Trousers and Casual T-Shirts',
+      'Size and colour selection on product pages',
+      'New arrivals and best-selling product sections',
+      'Shopping cart and secure checkout',
+      'Responsive layouts for mobile, tablet and desktop',
+    ],
+    technologies: [
+      'Shopify',
+      'Shopify Liquid',
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Responsive Web Design',
+      'E-commerce UI/UX',
+    ],
+    gallery: [
+      {
+        src: '/images/projects/elmento/mobile.webp',
+        alt: 'Elmento mobile website experience',
+      },
+      {
+        src: '/images/projects/elmento/collection.webp',
+        alt: 'Elmento clothing collection page',
+      },
+    ],
+    outcomes: [
+      'Created a dedicated online storefront for the clothing brand.',
+      'Organised formal and casual wear into easy-to-browse collections.',
+      'Delivered a consistent shopping experience across devices.',
+    ],
+  },
+
+
+  // --------------------------------------------------
   // FG TRACKER
   // --------------------------------------------------
   {
@@ -253,341 +314,150 @@ export const projects: Project[] = [
   },
 
   // --------------------------------------------------
-  // ELMENTO
+  // NINE PLUS NINE WHOLESALE
   // --------------------------------------------------
   {
-    slug: 'elmento',
-    title: 'Elmento',
-    industry: 'Fashion, Clothing and Apparel E-commerce',
+    slug: 'nine-plus-nine-wholesale',
+    title: 'Nine Plus Nine Wholesale',
+    industry: 'Wholesale',
     summary:
-      'A modern Shopify-powered clothing e-commerce store developed to showcase apparel collections, simplify product discovery and provide customers with a smooth online shopping experience.',
-    servicesDelivered: ['website-design-development'],
+      'Social media management and paid advertising for Nine Plus Nine Wholesale, focused on building a consistent online presence and reaching potential customers.',
+    servicesDelivered: [
+      'social-media-marketing',
+      'paid-advertising-performance-marketing',
+    ],
     cover: {
-      src: '/images/projects/elmento/cover.webp',
-      alt: 'Elmento fashion e-commerce website homepage',
+      src: '/images/projects/nine-plus-nine/cover.webp',
+      alt: 'Nine Plus Nine Wholesale social media campaign preview',
     },
     featured: true,
-    client: 'Elmento',
+    client: 'Nine Plus Nine Wholesale',
     requirement:
-      'Develop a complete online fashion store where customers can explore clothing collections, discover different styles, select products and sizes, and purchase apparel through a convenient e-commerce experience.',
+      'Build an active social media presence for the wholesale business and use paid advertising to promote it to potential customers.',
     problem:
-      'The brand needed a professional digital storefront to present its clothing range and make browsing different apparel categories easier. The shopping experience also needed to work smoothly across mobile, tablet and desktop devices while providing customers with essential shopping and order information.',
+      'Wholesale buyers need to see what a business offers and have an easy way to get in touch. Staying visible takes regular content and well-targeted promotion.',
     solution:
-      'Developed a Shopify-based fashion e-commerce platform with organised clothing collections, product-focused layouts, promotional sections and responsive storefront design. The website brings product discovery, shopping functionality, brand content and order tracking together in one customer experience.',
+      'We combined social media management with paid advertising, using regular posts to present the business and targeted campaigns to reach potential customers.',
     ourRole:
-      'Digi InFusion handled the Shopify website design and development, storefront customisation, product and collection presentation, responsive implementation and e-commerce experience development.',
+      'Digi InFusion provides social media management and paid advertising services, including content planning, creative design and campaign management.',
     highlights: [
-      'Shopify fashion e-commerce website development',
-      'Modern clothing-focused storefront design',
-      'Formal shirts, trousers and T-shirt product categories',
-      'Organised product collections and catalogue structure',
-      'Product listing and detailed product presentation',
-      'Product browsing and category navigation',
-      'Responsive layouts for desktop, tablet and mobile',
-      'Shopping cart and checkout experience',
-      'Customer account and login functionality',
-      'Promotional banners and discount sections',
-      'Blog and brand content sections',
-      'Order tracking integration with Shiprocket',
-      'Shipping and delivery information',
-      'Privacy policy and return policy pages',
-      'Customer-friendly shopping journey',
-      'E-commerce storefront customisation',
+      'Social media account management',
+      'Content planning and publishing',
+      'Post, story and reel design',
+      'Product and offer promotions',
+      'Paid advertising campaign setup',
+      'Audience and location targeting',
+      'Enquiry-focused ad creatives',
+      'Campaign monitoring and optimisation',
     ],
-    technologies: [
-      'Shopify',
-      'Shopify Liquid',
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'Responsive Web Design',
-      'Shopify Theme Customisation',
-      'Shopify Product Management',
-      'Shopify Collections',
-      'E-commerce UI/UX',
-      'Shiprocket Integration',
-    ],
-    liveUrl: 'https://elmento.in/',
+    technologies: ['Meta Business Suite', 'Meta Ads Manager', 'Instagram', 'Facebook'],
     gallery: [
       {
-        src: '/images/projects/elmento/mobile.webp',
-        alt: 'Elmento mobile shopping experience',
+        src: '/images/projects/nine-plus-nine/posts.webp',
+        alt: 'Nine Plus Nine Wholesale social media post designs',
       },
       {
-        src: '/images/projects/elmento/collection.webp',
-        alt: 'Elmento clothing collections page',
-      },
-      {
-        src: '/images/projects/elmento/product.webp',
-        alt: 'Elmento clothing product page',
+        src: '/images/projects/nine-plus-nine/ads.webp',
+        alt: 'Nine Plus Nine Wholesale advertising creatives',
       },
     ],
     outcomes: [
-      'Established a dedicated online storefront for the clothing brand.',
-      'Presented apparel through organised product categories and collections.',
-      'Created a responsive shopping experience across devices.',
-      'Connected order tracking functionality with the customer shopping journey.',
-      'Combined product discovery, brand content and e-commerce functionality in one platform.',
+      'Set up a structured approach to social media content.',
+      'Promoted the business to potential customers through paid campaigns.',
+      'Brought content and advertising together under one team.',
     ],
   },
 
   // --------------------------------------------------
-  // KEEPER (MY GATE MAN)
+  // ZENSOKI
   // --------------------------------------------------
   {
-    slug: 'keeper-my-gate-man',
-    title: 'Keeper (My Gate Man)',
-    industry: 'PropTech, Smart Society and Security Management',
+    slug: 'zensoki',
+    title: 'ZenSoki',
+    industry: 'Relaxation and Colouring Mobile Application',
     summary:
-      'A multi-role smart community management application designed to digitise gated apartment complexes and villa estates. The platform combines visitor management, QR guest passes, real-time security alerts, voice intercom, tenant management and a hyperlocal service marketplace.',
+      'A relaxing digital colouring app built with Flutter, where users explore artwork, colour illustrations and take part in daily colouring challenges through a calming interface.',
     servicesDelivered: ['mobile-app-development'],
     cover: {
-      src: '/images/projects/keeper/cover.webp',
-      alt: 'Keeper smart society management mobile application',
+      src: '/images/projects/zensoki/cover.webp',
+      alt: 'ZenSoki colouring app preview',
     },
     featured: true,
-    client: 'Keeper (My Gate Man)',
-    requirement:
-      'Develop a unified mobile application for gated communities, apartment complexes and villa estates to manage visitors, residents, security operations, maintenance billing and neighbourhood services.',
-    problem:
-      'Traditional residential management relies on manual visitor registers, disconnected communication channels and separate processes for tenant management, security and maintenance operations.',
     solution:
-      'Developed a multi-role Flutter application combining smart visitor access, QR-based guest invitations, floating doorbell alerts, WebRTC/SIP voice communication, residential management, maintenance billing and an on-demand service marketplace.',
+      'A Flutter application with a touch-based colour-by-number canvas, a categorised artwork gallery and a calendar-based daily challenge area, presented in a soft pastel theme.',
     ourRole:
-      'Mobile application development using Flutter and Dart, feature implementation, native Android integration using Kotlin, real-time communication functionality, visitor management and backend API integration.',
+      'Flutter UI development, GetX state management, REST API integration with Dio, SVG-based artwork rendering, colouring controls and progress-related UI.',
     highlights: [
-      'Multi-role application supporting 9 user roles',
-      'Smart visitor and gate access management',
-      'Live visitor photo capture and vehicle registration',
-      'QR-based guest passes with WhatsApp sharing',
-      'Floating doorbell alerts using Android overlay services',
-      'Real-time two-way voice intercom using WebRTC/SIP',
-      'Gate CCTV live streaming support',
-      'Multi-flat and multi-tenant management',
-      'Room-level and full-flat tenant assignment',
-      'Villa owner and private watchman management',
-      'Security guard operations and visitor tracking',
-      'Maintenance billing and M-Pesa transaction tracking',
-      'Building notices and targeted announcements',
-      'Emergency contact and helpdesk functionality',
-      'Offline visitor log queueing',
-      'Hyperlocal home service marketplace',
-      'Vendor KYC and business onboarding',
-      'Service booking and scheduling management',
+      'Interactive touch-based colouring canvas',
+      'Colour-by-number experience with a numbered palette',
+      'Artwork gallery with categories such as flowers and animals',
+      'Daily challenges with calendar, streak and completion indicators',
+      'Undo and reset controls',
+      'Pastel visual theme with artwork previews and music control',
     ],
     technologies: [
       'Flutter',
-      'Dart 3.x',
+      'Dart',
       'GetX',
-      'Kotlin',
-      'PHP 8.x',
-      'MySQL 8.0',
-      'Firebase Cloud Messaging',
-      'WebRTC',
-      'SIP',
-      'STUN/TURN',
+      'Dio',
       'REST APIs',
-      'Mobile Scanner',
+      'SVG Rendering',
+      'SharedPreferences',
+    ],
+    gallery: [
+      { src: '/images/projects/zensoki/canvas.webp', alt: 'ZenSoki colouring canvas' },
+      { src: '/images/projects/zensoki/daily-challenge.webp', alt: 'ZenSoki daily challenge calendar' },
+      { src: '/images/projects/zensoki/gallery.webp', alt: 'ZenSoki artwork gallery and categories' },
+      { src: '/images/projects/zensoki/onboarding.webp', alt: 'ZenSoki onboarding screen' },
+    ],
+  },
+
+  // --------------------------------------------------
+  // PEDOMETER KING
+  // --------------------------------------------------
+  {
+    slug: 'pedometer-king',
+    title: 'Pedometer King™',
+    industry: 'Health and Fitness Mobile Application',
+    summary:
+      'A Flutter fitness app that brings step tracking, activity recording, personalised metrics and everyday wellness trackers into one mobile experience.',
+    servicesDelivered: ['mobile-app-development'],
+    cover: {
+      src: '/images/projects/pedometer-king/cover.webp',
+      alt: 'Pedometer King fitness tracking app preview',
+    },
+    featured: true,
+    solution:
+      'A modular, offline-first Flutter application that uses profile details to personalise stride length, distance and calorie calculations. It is designed to support background step tracking, with location-based filtering intended to reduce inaccurate readings when the device is stationary.',
+    ourRole:
+      'Development of onboarding, tracking and dashboard screens, GetX state management and routing, background activity support, geolocation filtering, fitness calculations, charts and local storage.',
+    highlights: [
+      'Step counter with background tracking and live notifications',
+      'GPS fallback with speed and distance filtering',
+      'Personalised stride, distance and calorie metrics',
+      'Workout recording with daily, weekly and monthly reports',
+      'Water intake, weight and BMI trackers',
+      'Heart rate and blood pressure logs',
+      'Guided multi-step onboarding',
+      'Offline-first storage with no mandatory cloud account',
+    ],
+    technologies: [
+      'Flutter',
+      'Dart',
+      'GetX',
       'GetStorage',
-      'Android MethodChannel',
+      'flutter_foreground_task',
+      'geolocator',
+      'fl_chart',
+      'Device Pedometer Sensors',
     ],
-    outcomes: [
-      'Combined residential security and community management into one application.',
-      'Implemented multi-role access for residents, administrators, guards and service providers.',
-      'Integrated QR-based visitor invitations and real-time communication.',
-      'Created dedicated modules for apartment and villa management.',
-      'Connected residential management with a hyperlocal service marketplace.',
-    ],
-  },
-
-  // --------------------------------------------------
-  // ONETWO9 PATIENT APP
-  // --------------------------------------------------
-  {
-    slug: 'onetwo9-patient-app',
-    title: 'OneTwo9 Patient App',
-    industry: 'HealthTech, FemTech and Maternal Healthcare',
-    summary:
-      'A maternal healthcare mobile application connecting patients with specialised doctors for appointments, consultations and pregnancy care. The platform combines doctor discovery, video consultations, digital medical records and five dedicated pregnancy tracking tools.',
-    servicesDelivered: ['mobile-app-development'],
-    cover: {
-      src: '/images/projects/onetwo9-patient/cover.webp',
-      alt: 'OneTwo9 maternal healthcare patient application',
-    },
-    featured: true,
-    client: 'OneTwo9',
-    requirement:
-      'Build a maternal healthcare application that helps expecting mothers discover nearby doctors, book appointments, access medical consultations and manage pregnancy-related information through dedicated digital tools.',
-    problem:
-      'Patients need convenient access to specialised doctors, appointment management, medical records and pregnancy tracking tools in one accessible platform.',
-    solution:
-      'Developed a Flutter-based patient application with nearby doctor discovery, appointment scheduling, real-time chat, video consultations, digital prescriptions, medical document uploads and integrated pregnancy tracking tools.',
-    ourRole:
-      'Flutter mobile application development, Provider state management, patient-side feature implementation, appointment workflows, payment integration and API integration.',
-    highlights: [
-      'Secure patient registration and login',
-      'Expected delivery date and language preferences',
-      'Centralised patient dashboard',
-      'Nearby specialised doctor discovery within 5 km',
-      'Doctor profiles and clinic information',
-      'Appointment scheduling and time-slot selection',
-      'Upcoming, accepted and declined appointment management',
-      'Real-time doctor chat',
-      'Video consultation functionality',
-      'Pregnancy memory album for photos and ultrasound images',
-      'Pregnancy due date calculator',
-      'Baby kick counter and daily journal',
-      'Medication and pill reminders',
-      'Pregnancy weight tracking with progress graph',
-      'Contraction timer and journal',
-      'Relaxation music and wellness shop',
-      'Razorpay payment integration',
-      'Digital prescriptions',
-      'Medical report and PDF uploads',
-      'Help and support functionality',
-    ],
-    technologies: [
-      'Flutter',
-      'Dart',
-      'Provider',
-      'Razorpay',
-      'REST APIs',
-      'Push Notifications',
-      'Video Calling',
-      'Medical Document Management',
-    ],
-    outcomes: [
-      'Combined doctor discovery and maternal healthcare tools in one application.',
-      'Enabled patients to book and manage doctor appointments.',
-      'Integrated five dedicated pregnancy tracking tools.',
-      'Provided digital access to prescriptions and uploaded medical documents.',
-      'Integrated online payments for wellness content.',
-    ],
-  },
-
-  // --------------------------------------------------
-  // ONETWO9 DOCTOR APP
-  // --------------------------------------------------
-  {
-    slug: 'onetwo9-doctor-app',
-    title: 'OneTwo9 Doctor App',
-    industry: 'HealthTech and Telemedicine',
-    summary:
-      'A companion healthcare provider application within the OneTwo9 maternal healthcare ecosystem. Designed to help doctors manage clinic profiles, patient appointments, video consultations, medical documents and digital prescriptions.',
-    servicesDelivered: ['mobile-app-development'],
-    cover: {
-      src: '/images/projects/onetwo9-doctor/cover.webp',
-      alt: 'OneTwo9 doctor healthcare application',
-    },
-    featured: true,
-    client: 'OneTwo9',
-    requirement:
-      'Provide healthcare professionals with a companion application to manage their clinic information, patient appointments and digital consultations within the OneTwo9 healthcare ecosystem.',
-    problem:
-      'Doctors need a convenient way to receive appointment requests, communicate with patients, review medical documents and provide digital prescriptions.',
-    solution:
-      'The documented doctor-side ecosystem includes appointment management, doctor profiles, clinic availability, video consultations, patient chat, medical document review and digital prescription functionality.',
-    ourRole:
-      'Doctor-side application project. Individual development responsibilities and implementation details require confirmation.',
-    highlights: [
-      'Doctor profile and clinic information',
-      'Specialisation and experience details',
-      'Clinic timings and available appointment slots',
-      'Incoming patient appointment requests',
-      'Appointment acceptance and rejection',
-      'Appointment cancellation management',
-      'Video consultations with patients',
-      'Direct patient chat',
-      'Review of uploaded blood test reports',
-      'Ultrasound PDF document access',
-      'Digital prescription generation',
-      'Prescription sharing with the Patient App',
-    ],
-    technologies: [
-      'Flutter - to be confirmed',
-      'State Management - to be confirmed',
-      'Video Calling SDK - to be confirmed',
-      'Backend - to be confirmed',
-      'Push Notifications - to be confirmed',
-    ],
-    outcomes: [
-      'Documented doctor-side appointment management workflows.',
-      'Connected doctor consultations with the patient healthcare experience.',
-      'Supported medical document review and digital prescriptions.',
-    ],
-  },
-
-  // --------------------------------------------------
-  // PHARZO
-  // --------------------------------------------------
-  {
-    slug: 'pharzo',
-    title: 'Pharzo',
-    industry: 'Healthcare and Pharmacy - To Be Confirmed',
-    summary:
-      'A Flutter-based mobile application project. The application archive confirms Flutter development, while its business requirements, features, backend architecture and complete functionality are pending technical review.',
-    servicesDelivered: ['mobile-app-development'],
-    cover: {
-      src: '/images/projects/pharzo/cover.webp',
-      alt: 'Pharzo mobile application preview',
-    },
-    featured: false,
-    client: 'Pharzo',
-    requirement:
-      'Project requirements and intended application functionality need to be confirmed from the original application build.',
-    problem:
-      'The original project documentation was not available for verification.',
-    solution:
-      'Flutter application source code is available for further inspection and documentation. Actual application features and implementation details must be confirmed before publishing a complete case study.',
-    ourRole:
-      'To be confirmed after reviewing the original Flutter project and development responsibilities.',
-    highlights: [
-      'Flutter-based mobile application',
-      'Application modules to be identified',
-      'User workflows to be documented',
-      'Backend integrations to be verified',
-      'Payment and notification features to be verified',
-    ],
-    technologies: [
-      'Flutter',
-      'Dart',
-      'Additional packages to be confirmed',
-      'Backend to be confirmed',
-      'Database to be confirmed',
-    ],
-  },
-
-  // --------------------------------------------------
-  // NOVAPOST24BY7
-  // --------------------------------------------------
-  {
-    slug: 'novapost24by7',
-    title: 'NovaPost24by7',
-    industry: 'News, Media and Digital Publishing',
-    summary:
-      'A news and media mobile application project focused on the digital publishing domain. Detailed application features, technical architecture and implementation information require confirmation before publication.',
-    servicesDelivered: ['mobile-app-development'],
-    cover: {
-      src: '/images/projects/novapost24by7/cover.webp',
-      alt: 'NovaPost24by7 news application preview',
-    },
-    featured: false,
-    client: 'NovaPost24by7',
-    requirement:
-      'Detailed project requirements and target audience information need to be confirmed.',
-    problem:
-      'The original project documentation was not available for verification.',
-    solution:
-      'The project is identified as a news and media application. Its actual publishing workflows, news categories, content delivery features and technical implementation need to be documented from the application build.',
-    ourRole:
-      'To be confirmed based on the actual development responsibilities.',
-    highlights: [
-      'News and media mobile application',
-      'News feed functionality to be verified',
-      'News categories to be confirmed',
-      'Article management to be confirmed',
-      'Push notification functionality to be verified',
-      'Media and video features to be confirmed',
+    gallery: [
+      { src: '/images/projects/pedometer-king/splash.webp', alt: 'Pedometer King splash screen' },
+      { src: '/images/projects/pedometer-king/welcome.webp', alt: 'Pedometer King welcome screen' },
+      { src: '/images/projects/pedometer-king/goals.webp', alt: 'Pedometer King health goal selection' },
+      { src: '/images/projects/pedometer-king/permissions.webp', alt: 'Pedometer King activity permission screen' },
+      { src: '/images/projects/pedometer-king/activity.webp', alt: 'Pedometer King activity and workout tracking' },
+      { src: '/images/projects/pedometer-king/dashboard.webp', alt: 'Pedometer King step dashboard and water tracker' },
     ],
   },
 ];
@@ -596,13 +466,23 @@ export const projects: Project[] = [
 // PROJECT HELPER FUNCTIONS
 // --------------------------------------------------
 
+// Homepage featured projects, shown in this order
+const featuredSlugs = [
+  'elder-mart',
+  'boga-bags',
+  'elmento',
+  'nine-plus-nine-wholesale',
+];
+
 export const getAllProjects = () => projects;
 
 export const getProjectBySlug = (slug: string) =>
   projects.find((project) => project.slug === slug);
 
-export const getFeaturedProjects = (limit = 3) =>
-  projects.filter((project) => project.featured).slice(0, limit);
+export const getFeaturedProjects = (limit = 4) =>
+  featuredSlugs
+    .slice(0, limit)
+    .flatMap((slug) => projects.filter((project) => project.slug === slug));
 
 export const getRelatedProjects = (slug: string) =>
   projects.filter((project) => project.slug !== slug);

@@ -1,6 +1,6 @@
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import LinkButton from '@/components/ui/button/LinkButton';
-import { getAllProjects, getProjectBySlug } from '@/data/projects';
+import { getAllProjects, getProjectBySlug, type ServiceSlug } from '@/data/projects';
 import { getServiceTitle } from '@/data/service-titles';
 import gradientImage from '@public/images/ns-img-497.png';
 import type { Metadata } from 'next';
@@ -10,6 +10,61 @@ import { notFound } from 'next/navigation';
 
 type Props = {
   params: Promise<{ slug: string }>;
+};
+
+type ServiceContent = {
+  highlightsHeading: string;
+  ctaText: string;
+  gallery: 'website' | 'app' | 'creative';
+};
+
+// Page copy and gallery layout, chosen by a project's FIRST service
+const serviceContent: Record<ServiceSlug, ServiceContent> = {
+  'website-design-development': {
+    highlightsHeading: 'What the website includes',
+    ctaText: 'Tell us about your products, audience and what you want your website to do.',
+    gallery: 'website',
+  },
+  'mobile-app-development': {
+    highlightsHeading: 'What the app includes',
+    ctaText: 'Tell us about your app idea, its users and the problem it should solve.',
+    gallery: 'app',
+  },
+  'ui-ux-design': {
+    highlightsHeading: 'What the design covers',
+    ctaText: 'Tell us about your users and the experience you want to improve.',
+    gallery: 'creative',
+  },
+  'graphic-design-branding': {
+    highlightsHeading: 'What we created',
+    ctaText: 'Tell us about your brand, audience and how you want to be seen.',
+    gallery: 'creative',
+  },
+  seo: {
+    highlightsHeading: 'What the SEO work covers',
+    ctaText: 'Tell us about your business and the searches you want to be found for.',
+    gallery: 'creative',
+  },
+  'social-media-marketing': {
+    highlightsHeading: 'What we manage',
+    ctaText: 'Tell us about your brand, audience and social media goals.',
+    gallery: 'creative',
+  },
+  'paid-advertising-performance-marketing': {
+    highlightsHeading: 'What the campaigns cover',
+    ctaText: 'Tell us about your offer, audience and advertising goals.',
+    gallery: 'creative',
+  },
+  'video-production-editing': {
+    highlightsHeading: 'What we produced',
+    ctaText: 'Tell us about your story, audience and where the videos will run.',
+    gallery: 'creative',
+  },
+  'business-automation': {
+    highlightsHeading: 'What the automation covers',
+    ctaText: 'Tell us about the repetitive work and processes you want to simplify.',
+    gallery: 'creative',
+  },
 };
 
 export const dynamicParams = false;
@@ -62,10 +117,20 @@ export default async function ProjectPage({ params }: Props) {
     notFound();
   }
 
+  const primaryService = project.servicesDelivered[0];
+  const content = serviceContent[primaryService];
+
   const allProjects = getAllProjects();
   const currentIndex = allProjects.findIndex((item) => item.slug === project.slug);
   const previousProject = allProjects[(currentIndex - 1 + allProjects.length) % allProjects.length];
   const nextProject = allProjects[(currentIndex + 1) % allProjects.length];
+
+  const story = [
+    { heading: 'The requirement', text: project.requirement },
+    { heading: 'The challenge', text: project.problem },
+    { heading: 'Our solution', text: project.solution },
+    { heading: 'Our role', text: project.ourRole },
+  ].filter((item) => item.text);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -118,12 +183,6 @@ export default async function ProjectPage({ params }: Props) {
                   <dd className="text-secondary">{project.year}</dd>
                 </div>
               )}
-              {project.ourRole && (
-                <div>
-                  <dt className="mb-2 text-tagline-2 text-muted-foreground">Our role</dt>
-                  <dd className="text-secondary">{project.ourRole}</dd>
-                </div>
-              )}
               {project.client && (
                 <div>
                   <dt className="mb-2 text-tagline-2 text-muted-foreground">Client</dt>
@@ -133,12 +192,12 @@ export default async function ProjectPage({ params }: Props) {
               <div>
                 <dt className="mb-2 text-tagline-2 text-muted-foreground">Services</dt>
                 <dd className="space-y-1">
-                  {project.servicesDelivered.map((slug) => (
+                  {project.servicesDelivered.map((serviceSlug) => (
                     <Link
-                      key={slug}
-                      href={`/services/${slug}`}
+                      key={serviceSlug}
+                      href={`/services/${serviceSlug}`}
                       className="block text-secondary underline decoration-primary-500/40 underline-offset-4 hover:text-primary-500">
-                      {getServiceTitle(slug)}
+                      {getServiceTitle(serviceSlug)}
                     </Link>
                   ))}
                 </dd>
@@ -153,7 +212,7 @@ export default async function ProjectPage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex min-h-11 items-center text-secondary underline decoration-ember-text underline-offset-4 hover:text-primary-500">
-                Visit live site
+                View live project
               </a>
             </RevealAnimation>
           )}
@@ -178,24 +237,17 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      {project.requirement && (
+      {story.length > 0 && (
         <section className="pb-16 md:pb-20 lg:pb-[100px]">
           <div className="main-container">
-            <div className="grid gap-8 border-t border-stroke-1 pt-10 md:grid-cols-[280px_1fr] lg:gap-[100px]">
-              <h2 className="text-heading-5 md:text-heading-4">The requirement</h2>
-              <p className="max-w-[720px] text-lg leading-relaxed text-secondary">{project.requirement}</p>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {project.problem && (
-        <section className="pb-16 md:pb-20 lg:pb-[100px]">
-          <div className="main-container">
-            <div className="grid gap-8 border-t border-stroke-1 pt-10 md:grid-cols-[280px_1fr] lg:gap-[100px]">
-              <h2 className="text-heading-5 md:text-heading-4">The challenge</h2>
-              <p className="max-w-[720px] text-lg leading-relaxed text-secondary">{project.problem}</p>
-            </div>
+            {story.map(({ heading, text }) => (
+              <RevealAnimation key={heading}>
+                <div className="grid gap-4 border-t border-stroke-1 py-10 md:grid-cols-[280px_1fr] md:gap-8 lg:gap-[100px]">
+                  <h2 className="text-heading-5 md:text-heading-4">{heading}</h2>
+                  <p className="max-w-[720px] text-lg leading-relaxed text-secondary">{text}</p>
+                </div>
+              </RevealAnimation>
+            ))}
           </div>
         </section>
       )}
@@ -205,11 +257,14 @@ export default async function ProjectPage({ params }: Props) {
           <div className="main-container">
             <RevealAnimation>
               <div>
-                <h2 className="mb-10">What the website includes</h2>
+                <h2 className="mb-10">{content.highlightsHeading}</h2>
                 <ul className="grid gap-x-10 sm:grid-cols-2">
-                  {project.highlights.map((highlight) => (
-                    <li key={highlight} className="border-b border-stroke-3 py-4 text-secondary">
-                      {highlight}
+                  {project.highlights.map((highlight, index) => (
+                    <li key={highlight} className="flex gap-4 border-b border-stroke-3 py-4 text-secondary">
+                      <span aria-hidden="true" className="text-muted-foreground tabular-nums">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{highlight}</span>
                     </li>
                   ))}
                 </ul>
@@ -219,51 +274,72 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       )}
 
-      {project.solution && (
+      {project.gallery && project.gallery.length > 0 && (
         <section className="py-16 md:py-20 lg:py-[100px]">
           <div className="main-container">
-            <div className="grid gap-8 md:grid-cols-[280px_1fr] lg:gap-[100px]">
-              <h2 className="text-heading-5 md:text-heading-4">Our solution</h2>
-              <div className="max-w-[720px]">
-                <p className="mb-6 text-lg leading-relaxed text-secondary">{project.solution}</p>
-                <ul className="flex flex-wrap gap-x-5 gap-y-3">
-                  {project.servicesDelivered.map((serviceSlug) => (
-                    <li key={serviceSlug}>
-                      <Link
-                        href={`/services/${serviceSlug}`}
-                        className="text-secondary underline decoration-primary-500/40 underline-offset-4 hover:text-primary-500">
-                        {getServiceTitle(serviceSlug)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {project.gallery && project.gallery.length > 0 && (
-        <section className="pb-16 md:pb-20 lg:pb-[100px]">
-          <div className="main-container">
             <RevealAnimation>
-              <div className="grid items-start gap-6 md:grid-cols-[1fr_1.6fr]">
-                {project.gallery.map((image, index) => (
-                  <div
-                    key={image.src}
-                    className={index === 0
-                      ? 'mx-auto aspect-[4/7] w-full max-w-[360px] overflow-hidden rounded-[20px] bg-background-3'
-                      : 'aspect-[16/10] overflow-hidden rounded-[20px] bg-background-3'}>
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={index === 0 ? 800 : 1600}
-                      height={index === 0 ? 1400 : 1000}
-                      sizes={index === 0 ? '(max-width: 768px) 100vw, 360px' : '(max-width: 768px) 100vw, 800px'}
-                      className="h-full w-full object-cover"
-                    />
+              <div>
+                {content.gallery === 'website' && (
+                  <div className="grid items-start gap-6 md:grid-cols-[1fr_1.6fr]">
+                    {project.gallery.map((image) => {
+                      const isMobile = image.src.includes('mobile');
+                      return (
+                        <div
+                          key={image.src}
+                          className={
+                            isMobile
+                              ? 'mx-auto overflow-hidden rounded-[20px] bg-background-3'
+                              : 'aspect-[16/10] overflow-hidden rounded-[20px] bg-background-3'
+                          }>
+                          <Image
+                            src={image.src}
+                            alt={image.alt}
+                            width={isMobile ? 800 : 1600}
+                            height={isMobile ? 1400 : 1000}
+                            sizes={isMobile ? '(max-width: 768px) 100vw, 360px' : '(max-width: 768px) 100vw, 800px'}
+                            className={
+                              isMobile ? 'h-full w-full object-contain object-center' : 'h-full w-full object-cover'
+                            }
+                          />
+                        </div>
+                      );
+                    })}
                   </div>
-                ))}
+                )}
+
+                {content.gallery === 'app' && (
+                  <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+                    {project.gallery.map((image) => (
+                      <div key={image.src} className="aspect-[9/16] overflow-hidden rounded-[20px] bg-background-3">
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={900}
+                          height={1600}
+                          sizes="(max-width: 768px) 50vw, 400px"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {content.gallery === 'creative' && (
+                  <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
+                    {project.gallery.map((image) => (
+                      <div key={image.src} className="mb-6 break-inside-avoid overflow-hidden rounded-[20px] bg-background-3">
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={1200}
+                          height={1200}
+                          sizes="(max-width: 640px) 100vw, 400px"
+                          className="h-auto w-full object-contain object-center"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </RevealAnimation>
           </div>
@@ -274,10 +350,10 @@ export default async function ProjectPage({ params }: Props) {
         <section className="pb-16 md:pb-20 lg:pb-[100px]">
           <div className="main-container">
             <div className="grid gap-8 border-t border-stroke-1 pt-8 md:grid-cols-[280px_1fr] lg:gap-[100px]">
-              <h2 className="text-heading-5 md:text-heading-4">Technologies</h2>
-              <ul className="flex flex-wrap gap-x-6 gap-y-3">
+              <h2 className="text-heading-5 md:text-heading-4">Tools and technologies</h2>
+              <ul className="flex flex-wrap content-start items-start gap-3">
                 {project.technologies.map((technology) => (
-                  <li key={technology} className="text-secondary underline decoration-primary-500/40 underline-offset-4">
+                  <li key={technology} className="rounded-full border border-stroke-3 px-4 py-2 text-secondary">
                     {technology}
                   </li>
                 ))}
@@ -329,13 +405,11 @@ export default async function ProjectPage({ params }: Props) {
                 <Image src={gradientImage} alt="" className="h-full w-full object-cover" />
               </div>
               <div className="relative z-10 max-w-[720px]">
-                <span className="badge badge-blur mb-5 text-primary-50">Start a project</span>
+                <span className="badge badge-blur mb-5 text-primary">Start a project</span>
                 <h2 className="mb-4 text-accent">Want something similar for your business?</h2>
-                <p className="mb-7 max-w-[620px] text-primary-50">
-                  Tell us about the product, audience and buying journey you want to improve.
-                </p>
+                <p className="mb-7 max-w-[620px] text-primary-50">{content.ctaText}</p>
                 <LinkButton
-                  href="/contact-us?service=website-design-development"
+                  href={`/contact-us?service=${primaryService}`}
                   className="btn btn-md btn-accent hover:btn-primary">
                   Start a project
                 </LinkButton>

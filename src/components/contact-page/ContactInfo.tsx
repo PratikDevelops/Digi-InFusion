@@ -155,130 +155,130 @@ const ContactInfo = ({ initialService = '' }: ContactInfoProps) => {
               delay={0.3}
               className=" mx-auto w-full max-w-[847px] rounded-4xl bg-white p-6 md:p-8 lg:p-11">
               <div>
-              {status === 'success' && (
-                <div className="mb-6 flex items-center gap-3 rounded-xl bg-green-50  border border-green-200  px-5 py-4">
-                  <svg className="text-green-500 size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <p className="text-green-700  text-sm font-medium">Message sent. Thank you for contacting Digi InFusion.</p>
-                </div>
-              )}
-              {(
-                <form onSubmit={handleSubmit} className="space-y-8" aria-label="Project enquiry">
-                  <div className="hidden" aria-hidden="true">
-                    <label htmlFor="website">Website</label>
-                    <input
-                      id="website"
-                      name="website"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={form.website}
-                      onChange={handleChange}
-                    />
+                {status === 'success' && (
+                  <div className="mb-6 flex items-center gap-3 rounded-xl bg-green-50  border border-green-200  px-5 py-4">
+                    <svg className="text-green-500 size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <p className="text-green-700  text-sm font-medium">Message sent. Thank you for contacting Digi InFusion.</p>
                   </div>
-                  <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
-                    <div className="w-full space-y-2 lg:max-w-[364px]">
-                      <label htmlFor="fullname" className="text-tagline-2 text-secondary  block font-medium">
-                        Your name
+                )}
+                {(
+                  <form onSubmit={handleSubmit} className="space-y-8" aria-label="Project enquiry">
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input
+                        id="website"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.website}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+                      <div className="w-full space-y-2 lg:max-w-[364px]">
+                        <label htmlFor="fullname" className="text-tagline-2 text-secondary  block font-medium">
+                          Your name
+                        </label>
+                        <input
+                          type="text" id="fullname" name="fullname"
+                          placeholder="Enter your name" required autoComplete="name"
+                          value={form.fullname} onChange={handleChange}
+                          className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-ring h-[48px] w-full rounded-full border px-[18px] py-3 font-normal placeholder:font-normal focus:outline-none xl:h-[41px]"
+                        />
+                      </div>
+                      <div className="w-full max-w-[364px] space-y-2">
+                        <label htmlFor="number" className="text-tagline-2 text-secondary  block font-medium">
+                          Phone number
+                        </label>
+                        <input
+                          type="tel" id="number" name="number"
+                          placeholder="Enter your phone number" required autoComplete="tel"
+                          value={form.number} onChange={handleChange}
+                          className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-ring h-[48px] w-full rounded-full border px-[18px] py-3 font-normal placeholder:font-normal focus:outline-none xl:h-[41px]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label htmlFor="email" className="text-tagline-2 text-secondary  block font-medium">
+                        Email address
                       </label>
                       <input
-                        type="text" id="fullname" name="fullname"
-                        placeholder="Enter your name" required autoComplete="name"
-                        value={form.fullname} onChange={handleChange}
+                        type="email" id="email" name="email"
+                        placeholder="Enter your email" required autoComplete="email"
+                        value={form.email} onChange={handleChange}
                         className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-ring h-[48px] w-full rounded-full border px-[18px] py-3 font-normal placeholder:font-normal focus:outline-none xl:h-[41px]"
                       />
                     </div>
-                    <div className="w-full max-w-[364px] space-y-2">
-                      <label htmlFor="number" className="text-tagline-2 text-secondary  block font-medium">
-                        Phone number
+
+                    <div className="space-y-2">
+                      <label htmlFor="subject" className="text-tagline-2 text-secondary  block font-medium">
+                        Project type
                       </label>
-                      <input
-                        type="tel" id="number" name="number"
-                        placeholder="Enter your phone number" required autoComplete="tel"
-                        value={form.number} onChange={handleChange}
-                        className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-ring h-[48px] w-full rounded-full border px-[18px] py-3 font-normal placeholder:font-normal focus:outline-none xl:h-[41px]"
+                      <select
+                        id="subject" name="subject" required
+                        value={form.subject} onChange={handleChange}
+                        className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary focus:border-secondary focus:ring-2 focus:ring-ring h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none xl:h-[41px]">
+                        <option value="">Select a project type</option>
+                        <option value="website">Website Development</option>
+                        <option value="application">Mobile or Application Development</option>
+                        <option value="uiux">UI/UX Design</option>
+                        <option value="branding">Branding and Graphic Design</option>
+                        <option value="seo">SEO</option>
+                        <option value="social">Social Media Marketing</option>
+                        <option value="advertising">Paid Advertising</option>
+                        <option value="video">Video Production</option>
+                        <option value="automation">Business Automation</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label htmlFor="message" className="text-tagline-2 text-secondary  block font-medium">
+                        Tell us about your project
+                      </label>
+                      <textarea
+                        id="message" name="message" rows={7}
+                        placeholder="Describe your project, goals, and timeline..."
+                        required value={form.message} onChange={handleChange}
+                        className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-ring w-full rounded-xl border px-[18px] py-3 font-normal placeholder:font-normal focus:outline-none"
                       />
                     </div>
-                  </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-tagline-2 text-secondary  block font-medium">
-                      Email address
-                    </label>
-                    <input
-                      type="email" id="email" name="email"
-                      placeholder="Enter your email" required autoComplete="email"
-                      value={form.email} onChange={handleChange}
-                      className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-ring h-[48px] w-full rounded-full border px-[18px] py-3 font-normal placeholder:font-normal focus:outline-none xl:h-[41px]"
-                    />
-                  </div>
+                    <fieldset className="mb-4 flex items-center gap-2">
+                      <label className="flex items-center gap-x-3">
+                        <input
+                          id="terms" type="checkbox" name="terms"
+                          className="peer sr-only" required
+                          checked={form.terms} onChange={handleChange}
+                        />
+                        <span className="border-stroke-3  after:bg-primary-500 peer-checked:border-primary-500 relative size-4 cursor-pointer rounded-full border after:absolute after:top-1/2 after:left-1/2 after:size-2.5 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:opacity-0 peer-checked:after:opacity-100" />
+                        <span className="sr-only">Agree to the terms and conditions</span>
+                      </label>
+                      <label htmlFor="terms" className="text-tagline-3 text-muted-foreground cursor-pointer">
+                        I agree to be contacted about this enquiry.
+                      </label>
+                    </fieldset>
 
-                  <div className="space-y-2">
-                    <label htmlFor="subject" className="text-tagline-2 text-secondary  block font-medium">
-                      Project type
-                    </label>
-                    <select
-                      id="subject" name="subject" required
-                      value={form.subject} onChange={handleChange}
-                      className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary focus:border-secondary focus:ring-2 focus:ring-ring h-[48px] w-full rounded-full border px-[18px] py-3 font-normal focus:outline-none xl:h-[41px]">
-                      <option value="">Select a project type</option>
-                      <option value="website">Website Development</option>
-                      <option value="application">Mobile or Application Development</option>
-                      <option value="uiux">UI/UX Design</option>
-                      <option value="branding">Branding and Graphic Design</option>
-                      <option value="seo">SEO</option>
-                      <option value="social">Social Media Marketing</option>
-                      <option value="advertising">Paid Advertising</option>
-                      <option value="video">Video Production</option>
-                      <option value="automation">Business Automation</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
+                    {status === 'error' && (
+                      <p className="text-red-700 text-sm">
+                        Your enquiry could not be sent. Email
+                        <a className="underline" href="mailto:digiinfusion.contact@gmail.com"> digiinfusion.contact@gmail.com</a>,
+                        call <a className="underline" href="tel:+918928166954">+91 89281 66954</a>, or use
+                        <a className="underline" href="https://wa.me/918928166954"> WhatsApp</a>.
+                      </p>
+                    )}
 
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-tagline-2 text-secondary  block font-medium">
-                      Tell us about your project
-                    </label>
-                    <textarea
-                      id="message" name="message" rows={7}
-                      placeholder="Describe your project, goals, and timeline..."
-                      required value={form.message} onChange={handleChange}
-                      className="border-stroke-3 bg-background-1 text-tagline-2 text-secondary placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-ring w-full rounded-xl border px-[18px] py-3 font-normal placeholder:font-normal focus:outline-none"
-                    />
-                  </div>
-
-                  <fieldset className="mb-4 flex items-center gap-2">
-                    <label className="flex items-center gap-x-3">
-                      <input
-                        id="terms" type="checkbox" name="terms"
-                        className="peer sr-only" required
-                        checked={form.terms} onChange={handleChange}
-                      />
-                      <span className="border-stroke-3  after:bg-primary-500 peer-checked:border-primary-500 relative size-4 cursor-pointer rounded-full border after:absolute after:top-1/2 after:left-1/2 after:size-2.5 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:opacity-0 peer-checked:after:opacity-100" />
-                      <span className="sr-only">Agree to the terms and conditions</span>
-                    </label>
-                    <label htmlFor="terms" className="text-tagline-3 text-muted-foreground cursor-pointer">
-                      I agree to be contacted about this enquiry.
-                    </label>
-                  </fieldset>
-
-                  {status === 'error' && (
-                    <p className="text-red-700 text-sm">
-                      Your enquiry could not be sent. Email
-                      <a className="underline" href="mailto:digiinfusion.contact@gmail.com"> digiinfusion.contact@gmail.com</a>,
-                      call <a className="underline" href="tel:+918928166954">+91 89281 66954</a>, or use
-                      <a className="underline" href="https://wa.me/918928166954"> WhatsApp</a>.
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className="btn btn-md btn-secondary hover:btn-primary  w-full first-letter:uppercase before:content-none disabled:opacity-60 disabled:cursor-not-allowed">
-                    {status === 'submitting' ? 'Sending…' : 'Send Enquiry'}
-                  </button>
-                </form>
-              )}
+                    <button
+                      type="submit"
+                      disabled={status === 'submitting'}
+                      className="btn btn-md btn-secondary hover:btn-primary  w-full first-letter:uppercase before:content-none disabled:opacity-60 disabled:cursor-not-allowed">
+                      {status === 'submitting' ? 'Sending…' : 'Send Enquiry'}
+                    </button>
+                  </form>
+                )}
               </div>
             </RevealAnimation>
           </div>
