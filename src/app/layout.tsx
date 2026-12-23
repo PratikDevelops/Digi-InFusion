@@ -5,7 +5,6 @@ import Footer from '@/components/shared/footer/Footer';
 import MobileActionSheet from '@/components/shared/MobileActionSheet';
 import Navbar from '@/components/shared/navbar/Navbar';
 import { JsonLd } from '@/components/json-ld/JsonLd';
-import CookieBanner from '@/components/cookie-banner';
 import { cormorantGaramaond, manrope } from '@/utils/font';
 import { generateMetadata } from '@/utils/generateMetaData';
 import {
@@ -90,9 +89,6 @@ export default function RootLayout({
           </SmoothScrollProvider>
         </Suspense>
 
-        <CookieBanner />
-
-        {/* Google Analytics 4 */}
         <GoogleAnalytics gaId="G-Q7S4YB07NR" />
       </body>
     </html>

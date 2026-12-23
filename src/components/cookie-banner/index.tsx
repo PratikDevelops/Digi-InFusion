@@ -1,3 +1,4 @@
+
 'use client';
 
 import { GA_MEASUREMENT_ID } from '@/lib/seo';
@@ -10,14 +11,17 @@ type CookieConsent = {
 
 declare global {
   interface Window {
-    dataLayer?: IArguments[];
+    dataLayer?: Object[];
     gtag?: (...args: unknown[]) => void;
   }
 }
 
 const CONSENT_STORAGE_KEY = 'cookie-consent';
 const measurementId = GA_MEASUREMENT_ID?.trim();
-const hasValidMeasurementId = Boolean(measurementId && /^G-[A-Z0-9]+$/i.test(measurementId));
+
+const hasValidMeasurementId = Boolean(
+  measurementId && /^G-[A-Z0-9]+$/i.test(measurementId)
+);
 
 const CookieBanner = () => {
   const [consent, setConsent] = useState<CookieConsent | null>(null);
@@ -25,9 +29,11 @@ const CookieBanner = () => {
 
   useEffect(() => {
     const storedConsent = localStorage.getItem(CONSENT_STORAGE_KEY);
+
     if (storedConsent) {
       try {
         const parsed: unknown = JSON.parse(storedConsent);
+
         if (
           parsed &&
           typeof parsed === 'object' &&
@@ -53,24 +59,35 @@ const CookieBanner = () => {
     }
 
     window.dataLayer = window.dataLayer || [];
+
     window.gtag =
       window.gtag ||
-      function () {
-        window.dataLayer?.push(arguments);
+      function (...args: unknown[]) {
+        window.dataLayer?.push(args);
       };
+
     window.gtag('js', new Date());
-    window.gtag('config', measurementId, { anonymize_ip: true });
+    window.gtag('config', measurementId, {
+      anonymize_ip: true,
+    });
 
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
+      measurementId
+    )}`;
     script.dataset.analyticsConsent = 'granted';
+
     script.addEventListener('error', () => {
       console.error('Google Analytics failed to load after analytics consent.');
     });
+
     document.head.appendChild(script);
 
-    const track = (eventName: string, parameters: Record<string, string>) => {
+    const track = (
+      eventName: string,
+      parameters: Record<string, string>
+    ) => {
       window.gtag?.('event', eventName, parameters);
     };
 
@@ -80,13 +97,21 @@ const CookieBanner = () => {
       }
 
       const link = event.target.closest<HTMLAnchorElement>('a[href]');
+
       if (!link) {
         return;
       }
 
       const href = link.getAttribute('href') ?? '';
-      const label = link.textContent?.trim() || link.getAttribute('aria-label') || 'Link';
-      const parameters = { link_url: href, link_text: label };
+      const label =
+        link.textContent?.trim() ||
+        link.getAttribute('aria-label') ||
+        'Link';
+
+      const parameters = {
+        link_url: href,
+        link_text: label,
+      };
 
       if (href.startsWith('tel:')) {
         track('phone_click', parameters);
@@ -105,7 +130,10 @@ const CookieBanner = () => {
       }
 
       track('form_submit', {
-        form_name: event.target.getAttribute('aria-label') || event.target.id || 'form',
+        form_name:
+          event.target.getAttribute('aria-label') ||
+          event.target.id ||
+          'form',
       });
     };
 
@@ -115,12 +143,18 @@ const CookieBanner = () => {
     return () => {
       document.removeEventListener('click', handleClick);
       document.removeEventListener('submit', handleSubmit, true);
+      script.remove();
     };
   }, [consent?.analytics]);
 
   const saveConsent = (analytics: boolean) => {
     const nextConsent = { analytics };
-    localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(nextConsent));
+
+    localStorage.setItem(
+      CONSENT_STORAGE_KEY,
+      JSON.stringify(nextConsent)
+    );
+
     setConsent(nextConsent);
   };
 
@@ -134,24 +168,46 @@ const CookieBanner = () => {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
-      aria-describedby="cookie-consent-description">
+      aria-describedby="cookie-consent-description"
+    >
       <div>
-        <h2 id="cookie-consent-title" className="mb-1 text-tagline-1 font-semibold text-secondary">
+        <h2
+          id="cookie-consent-title"
+          className="mb-1 text-tagline-1 font-semibold text-secondary"
+        >
           Analytics cookies
         </h2>
-        <p id="cookie-consent-description" className="max-w-3xl text-sm text-muted-foreground">
-          Google Analytics loads only if you accept. You can reject and continue browsing. Read our{' '}
-          <Link className="underline underline-offset-2" href="/privacy-policy">
+
+        <p
+          id="cookie-consent-description"
+          className="max-w-3xl text-sm text-muted-foreground"
+        >
+          Google Analytics loads only if you accept. You can reject and
+          continue browsing. Read our{' '}
+          <Link
+            className="underline underline-offset-2"
+            href="/privacy-policy"
+          >
             Privacy Policy
           </Link>
           .
         </p>
       </div>
+
       <div className="flex shrink-0 gap-3">
-        <button className="btn btn-md btn-white" type="button" onClick={() => saveConsent(false)}>
+        <button
+          className="btn btn-md btn-white"
+          type="button"
+          onClick={() => saveConsent(false)}
+        >
           Reject
         </button>
-        <button className="btn btn-md btn-primary" type="button" onClick={() => saveConsent(true)}>
+
+        <button
+          className="btn btn-md btn-primary"
+          type="button"
+          onClick={() => saveConsent(true)}
+        >
           Accept analytics
         </button>
       </div>
