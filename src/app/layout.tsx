@@ -1,3 +1,5 @@
+
+import { GoogleAnalytics } from '@next/third-parties/google';
 import SmoothScrollProvider from '@/components/shared/SmoothScroll';
 import Footer from '@/components/shared/footer/Footer';
 import MobileActionSheet from '@/components/shared/MobileActionSheet';
@@ -65,13 +67,20 @@ export default function RootLayout({
       <head>
         <JsonLd organization={organizationSchema} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         />
       </head>
-      <body className={`${cormorantGaramaond.variable} ${manrope.variable} antialiased`}>
+
+      <body
+        className={`${cormorantGaramaond.variable} ${manrope.variable} antialiased`}
+      >
         <Suspense>
           <SmoothScrollProvider>
             <Navbar />
@@ -80,7 +89,11 @@ export default function RootLayout({
             <MobileActionSheet />
           </SmoothScrollProvider>
         </Suspense>
+
         <CookieBanner />
+
+        {/* Google Analytics 4 */}
+        <GoogleAnalytics gaId="G-Q7S4YB07NR" />
       </body>
     </html>
   );
