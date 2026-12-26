@@ -1,42 +1,40 @@
-﻿/* =========================
-Digi InFusion button styles
-=========================== */
-@utility btn {
+﻿@utility btn {
   @apply relative overflow-hidden border rounded-full cursor-pointer inline-block text-center transition-all duration-500 ease-in-out font-semibold text-nowrap min-h-11 hover:scale-102;
+
   span {
     @apply inline-block transition-transform duration-300 ease-in-out first-letter:uppercase;
   }
-  
-  
+
+
 }
 
 /* btn color variants */
 @utility btn-primary {
   /* Updated text to secondary (#1a1a1c) for WCAG contrast on cyan */
   @apply bg-primary-500 shadow-1 border-primary-600 text-accent;
-  
+
 }
 
 @utility btn-white {
   @apply bg-background-1 border-stroke-3 shadow-1 text-secondary;
-  
+
 }
 
 @utility btn-white-v2 {
   @apply bg-white border-stroke-3 shadow-1 text-secondary;
-  
+
 }
 
 @utility btn-accent {
   @apply bg-accent border-stroke-3 shadow-1 text-secondary;
-  
+
 }
 
 
 
 @utility btn-secondary {
   @apply shadow-1 bg-secondary border-secondary text-accent;
-  
+
 }
 
 @utility btn-secondary-v2 {
@@ -45,12 +43,12 @@ Digi InFusion button styles
 
 @utility btn-transparent {
   @apply bg-transparent border-stroke-7 text-accent;
-  
+
 }
 
 @utility btn-green {
   @apply bg-ns-green border-ns-green-light text-secondary;
-  
+
 }
 
 @utility btn-dark {
@@ -68,17 +66,17 @@ Digi InFusion button styles
 /* btn size variants */
 @utility btn-sm {
   @apply px-4 py-1;
-  
+
 }
 
 @utility btn-base {
   @apply px-[18px] py-2.5 text-tagline-1;
-  
+
 }
 
 @utility btn-md {
   @apply px-5 py-2.5 text-tagline-2 min-w-[90px];
-  
+
 }
 
 @utility btn-lg {
@@ -88,7 +86,7 @@ Digi InFusion button styles
 @utility btn-xl {
   @apply px-8 py-3.5 text-tagline-1;
 
-  
+
 }
 
 /* button v2  */
@@ -104,6 +102,7 @@ Digi InFusion button styles
 
 @utility btn-md-v2 {
   @apply px-5 py-2.5 text-tagline-1 min-w-[90px];
+
   .btn-v2-icon {
     @apply mt-px;
   }
@@ -121,6 +120,7 @@ Digi InFusion button styles
 @utility btn-primary-v2 {
   /* Updated to text-secondary for WCAG compliance on cyan */
   @apply bg-primary-500 text-secondary;
+
   .btn-v2-icon {
     /* Updated icon fill to secondary (#1a1a1c) for contrast */
     @apply fill-secondary;
@@ -128,7 +128,8 @@ Digi InFusion button styles
 }
 
 @utility btn-secondary-v2 {
-  @apply bg-secondary text-accent shadow-[0_1px_2px_0_rgba(16,24,40,0.26)];
+  @apply bg-secondary text-accent shadow-12;
+
   .btn-v2-icon {
     @apply fill-white;
   }
@@ -136,27 +137,31 @@ Digi InFusion button styles
 
 @utility btn-v2-white {
   @apply bg-white text-secondary border border-stroke-3;
+
   .btn-v2-icon {
     @apply fill-secondary;
   }
 }
 
 @utility btn-gray-v2 {
-  @apply bg-background-1 text-secondary shadow-[0_1px_2px_0_rgba(16,24,40,0.05)];
+  @apply bg-background-1 text-secondary shadow-1;
+
   .btn-v2-icon {
     @apply fill-secondary;
   }
 }
 
 @utility btn-green-v2 {
-  @apply bg-ns-green text-secondary shadow-[0_1px_2px_0_rgba(16,24,40,0.05)];
+  @apply bg-ns-green text-secondary shadow-1;
+
   .btn-v2-icon {
     @apply fill-secondary;
   }
 }
 
 @utility btn-ash-v2 {
-  @apply bg-background-4 text-secondary shadow-[0_1px_2px_0_rgba(16,24,40,0.05)];
+  @apply bg-background-4 text-secondary shadow-1;
+
   .btn-v2-icon {
     @apply fill-secondary;
   }
@@ -164,6 +169,7 @@ Digi InFusion button styles
 
 @utility btn-stone-v2 {
   @apply bg-background-12 text-secondary;
+
   .btn-v2-icon {
     @apply fill-secondary;
   }
@@ -171,10 +177,7 @@ Digi InFusion button styles
 
 .btn:focus-visible,
 a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
+button:focus-visible {
   outline: 3px solid #e66b45;
   outline-offset: 3px;
 }
@@ -205,5 +208,3 @@ textarea:focus-visible {
   border-color: #183b32;
   color: #fffefa;
 }
-
-

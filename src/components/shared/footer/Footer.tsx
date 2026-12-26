@@ -69,9 +69,9 @@ const Footer = ({ className }: { className?: string }) => {
 
                   <a
                     className="footer-link"
-                    href="mailto:digiinfusion.contact@gmail.com"
+                    href="mailto:hello@digiinfusion.com"
                   >
-                    digiinfusion.contact@gmail.com
+                    hello@digiinfusion.com
                   </a>
 
                   <a

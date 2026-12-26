@@ -83,7 +83,7 @@ const CtaInputForm = ({
         </form>
         {status === 'error' && (
           <p className="text-red-700 text-sm text-center">
-            Please email <a className="underline" href="mailto:digiinfusion.contact@gmail.com">digiinfusion.contact@gmail.com</a> or use <a className="underline" href="https://wa.me/918928166954">WhatsApp</a>.
+            Please email <a className="underline" href="mailto:hello@digiinfusion.com">hello@digiinfusion.com</a> or use <a className="underline" href="https://wa.me/918928166954">WhatsApp</a>.
           </p>
         )}
       </div>

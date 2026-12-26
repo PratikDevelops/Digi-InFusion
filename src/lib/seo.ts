@@ -9,7 +9,7 @@ export const SUPPORTING_LINE = 'Web, App and Marketing Solutions from Mumbai.';
 export const BRAND_PITCH = 'Digi InFusion is a Mumbai-based digital agency that fuses creativity, strategy and technology to help businesses grow online.';
 export const SITE_URL = 'https://www.digiinfusion.com';
 export const PHONE = '+91 89281 66954';
-export const EMAIL = 'digiinfusion.contact@gmail.com';
+export const EMAIL = 'hello@digiinfusion.com';
 export const LOCATION = 'Mumbai, Maharashtra, India';
 
 // Social links

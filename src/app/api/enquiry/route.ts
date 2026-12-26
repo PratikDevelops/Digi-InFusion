@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     },
     body: JSON.stringify({
       from,
-      to: [process.env.ENQUIRY_TO || 'digiinfusion.contact@gmail.com'],
+      to: [process.env.ENQUIRY_TO || 'hello@digiinfusion.com'],
       reply_to: email,
       subject: `Website enquiry from ${name}`,
       text,

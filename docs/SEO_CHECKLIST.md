@@ -39,7 +39,7 @@ Check eligibility and listing rules before creating or editing profiles. Use acc
 - [ ] Instagram
 - [ ] YouTube
 
-Use the confirmed business name, phone number (`+91 89281 66954`), email (`digiinfusion.contact@gmail.com`) and Mumbai service area. Do not add an address or profile URL unless confirmed.
+Use the confirmed business name, phone number (`+91 89281 66954`), email (`hello@digiinfusion.com`) and Mumbai service area. Do not add an address or profile URL unless confirmed.
 
 ## Reviews and reputation
 

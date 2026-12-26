@@ -182,7 +182,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="grid gap-10 lg:grid-cols-[340px_1fr] lg:gap-[100px]">
             <RevealAnimation delay={0.1}>
               <div>
-                <span className="badge badge-blur mb-5 text-primary-50">Principles</span>
+                <span className="badge badge-blur mb-5 text-primary">Principles</span>
                 <h2 className="text-accent">How we approach it</h2>
               </div>
             </RevealAnimation>
@@ -254,7 +254,7 @@ export default async function ServicePage({ params }: Props) {
                 <Image src={gradientImage} alt="" className="h-full w-full object-contain" />
               </div>
               <div className="relative z-10 max-w-[720px]">
-                <span className="badge badge-blur mb-5 text-primary-50">Start a project</span>
+                <span className="badge badge-blur mb-5 text-primary">Start a project</span>
                 <h2 className="mb-4 text-accent">{service.ctaHeading}</h2>
                 <p className="mb-7 max-w-[620px] text-primary-50">{service.ctaDescription}</p>
                 <LinkButton
